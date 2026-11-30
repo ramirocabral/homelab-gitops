@@ -10,6 +10,16 @@ kubeScheduler:
 kubeEtcd:
   enabled: false
 
+kubelet:
+  serviceMonitor:
+    metricRelabelings:
+      - action: drop
+        sourceLabels: [__name__, le]
+        regex: (csi_operations|storage_operation_duration)_seconds_bucket;(0.25|2.5|15|25|120|600)(\.0)?
+      - action: drop
+        sourceLabels: [__name__]
+        regex: (apiserver|etcd)_.*
+
 defaultRules:
   rules:
     etcd: false
@@ -189,6 +199,8 @@ grafana:
   defaultDashboardsEnabled: false
 
   sidecar:
+    dashboards:
+      enabled: false
     datasources:
       # No crear el datasource que apunta al Prometheus local: lo reemplazamos abajo por
       # uno con el MISMO uid (prometheus) pero apuntando a Thanos Query. Los dashboards

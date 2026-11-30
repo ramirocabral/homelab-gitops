@@ -29,6 +29,12 @@ httproute:
 longhornUI:
   replicas: 1
 
+csi:
+  attacherReplicaCount: 1
+  provisionerReplicaCount: 1
+  resizerReplicaCount: 1
+  snapshotterReplicaCount: 1
+
 preUpgradeChecker:
   jobEnabled: false   # allows Longhorn to perform pre-upgrade checks. Must disable when installing Longhorn using argo.
 
