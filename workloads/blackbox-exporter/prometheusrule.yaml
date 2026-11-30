@@ -50,4 +50,4 @@ spec:
             severity: warning
           annotations:
             summary: 'Proxmox QDevice (qnetd on {{ $labels.instance }}) is unreachable'
-            description: 'pve and pve02 are still quorate, but without the third vote the next node failure loses quorum. Check the qdevice Incus container on the NAS.'
+            description: 'pve01 and pve02 are still quorate, but without the third vote the next node failure loses quorum. Check the qdevice Incus container on the NAS.'
