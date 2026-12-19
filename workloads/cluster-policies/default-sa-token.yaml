@@ -1,0 +1,49 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: default-sa-no-token
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments, statefulsets, daemonsets]
+      - apiGroups: [batch]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [cronjobs]
+  variables:
+    - name: pod
+      expression: "object.kind == 'CronJob' ? object.spec.jobTemplate.spec.template.spec : object.spec.template.spec"
+  validations:
+    - expression: >-
+        (has(variables.pod.serviceAccountName) && !(variables.pod.serviceAccountName in ['', 'default']))
+        || (has(variables.pod.automountServiceAccountToken) && !variables.pod.automountServiceAccountToken)
+      message: "pods on the default ServiceAccount must set automountServiceAccountToken: false"
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: default-sa-no-token
+spec:
+  policyName: default-sa-no-token
+  validationActions: [Deny]
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - arc-system
+            - argocd
+            - cert-manager
+            - envoy-gateway-system
+            - intel-device-plugins
+            - kube-system
+            - linkerd
+            - linkerd-viz
+            - longhorn-system
+            - observability
+            - sealed-secrets

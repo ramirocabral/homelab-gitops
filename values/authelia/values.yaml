@@ -9,8 +9,14 @@ controllers:
         runAsNonRoot: true
         fsGroup: 1000
         fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
     containers:
       authelia:
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop: [ALL]
         image:
           repository: ghcr.io/authelia/authelia
           tag: "4.39.28"

@@ -11,6 +11,7 @@ spec:
       targetRevision: 4.6.2
       helm:
         valueFiles:
+          - $repo/values/common/app-template.yaml
           - $repo/values/cliproxy/values.yaml
     - repoURL: https://github.com/ramirocabral/homelab-gitops.git
       targetRevision: main

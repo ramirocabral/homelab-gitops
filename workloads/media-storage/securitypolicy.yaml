@@ -1,0 +1,13 @@
+# overrides the gateway-wide Authelia policy (most specific wins)
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: bypass-authelia-jellyfin
+  namespace: media
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: jellyfin
+  authorization:
+    defaultAction: Allow

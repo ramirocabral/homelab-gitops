@@ -11,6 +11,7 @@ spec:
       targetRevision: 4.6.2
       helm:
         valueFiles:
+          - $repo/values/common/app-template.yaml
           - $repo/values/authelia/values.yaml
     - repoURL: https://github.com/ramirocabral/homelab-gitops.git
       targetRevision: main
@@ -27,3 +28,6 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+    managedNamespaceMetadata:
+      labels:
+        pod-security.kubernetes.io/enforce: restricted
