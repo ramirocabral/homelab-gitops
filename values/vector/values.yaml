@@ -35,6 +35,10 @@ customConfig:
     journal:
       type: journald
       journal_directory: /var/log/journal
+    audit:
+      type: file
+      include:
+        - /var/lib/rancher/k3s/server/logs/audit.log
     vector_metrics:
       type: internal_metrics
 
@@ -90,6 +94,15 @@ customConfig:
         container: '{{ "{{ container }}" }}'
         node: '{{ "{{ node }}" }}'
         app: '{{ "{{ app }}" }}'
+      out_of_order_action: accept
+    loki_audit:
+      type: loki
+      inputs: [audit]
+      endpoint: http://loki.observability.svc.cluster.local:3100
+      encoding:
+        codec: text
+      labels:
+        source: audit
       out_of_order_action: accept
     loki_journal:
       type: loki

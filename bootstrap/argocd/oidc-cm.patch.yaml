@@ -1,6 +1,7 @@
 # kubectl -n argocd patch cm argocd-cm --patch-file bootstrap/argocd/oidc-cm.patch.yaml
 data:
   url: https://argocd.lab.cabral.net.ar
+  admin.enabled: "false"
   oidc.config: |
     name: Authelia
     issuer: https://auth.lab.cabral.net.ar
