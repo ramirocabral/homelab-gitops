@@ -1,0 +1,13 @@
+# overrides the gateway-wide Authelia policy (most specific wins)
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: bypass-authelia
+  namespace: plata
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: plata
+  authorization:
+    defaultAction: Allow
