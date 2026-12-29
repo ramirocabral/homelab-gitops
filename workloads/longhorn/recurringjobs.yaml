@@ -27,3 +27,18 @@ spec:
   cron: "0 7 * * 0"
   retain: 8
   concurrency: 2
+---
+apiVersion: longhorn.io/v1beta2
+kind: RecurringJob
+metadata:
+  name: trim-weekly
+  namespace: longhorn-system
+spec:
+  name: trim-weekly
+  groups:
+    - default
+    - no-backup
+  task: filesystem-trim
+  cron: "0 9 * * 0"
+  retain: 0
+  concurrency: 1
